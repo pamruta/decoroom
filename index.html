@@ -6,14 +6,14 @@
 <title>DecoRoom Gallery</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nova+Square&display=swap">
 <style>
-:root{--bg:#F8FAFD;--surface:#fff;--ink:#26303C;--mute:#6E7887;--line:#DDE4EE;--blue:#4A7DB0;--blue-soft:#E6EFF9;--shadow:0 1px 2px rgba(38,48,60,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A22;--surface:#1C242E;--ink:#E6ECF4;--mute:#9AA6B5;--line:#2C3745;--blue:#7DB1E6;--blue-soft:#22364D;--shadow:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141A22;--surface:#1C242E;--ink:#E6ECF4;--mute:#9AA6B5;--line:#2C3745;--blue:#7DB1E6;--blue-soft:#22364D;--shadow:none;color-scheme:dark}
+:root{--bg:#FAFAFB;--hero:#F1F2F5;--surface:#fff;--ink:#26303C;--mute:#6E7887;--line:#DDE4EE;--blue:#4A7DB0;--blue-soft:#E6EFF9;--shadow:0 1px 2px rgba(38,48,60,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero:#1B222B;--bg:#141A22;--surface:#1C242E;--ink:#E6ECF4;--mute:#9AA6B5;--line:#2C3745;--blue:#7DB1E6;--blue-soft:#22364D;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--hero:#1B222B;--bg:#141A22;--surface:#1C242E;--ink:#E6ECF4;--mute:#9AA6B5;--line:#2C3745;--blue:#7DB1E6;--blue-soft:#22364D;--shadow:none;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.hero{background:var(--blue-soft);border-bottom:1px solid var(--line)}
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
 header.top{padding:48px 0 40px}
 .brand{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .mark{font:400 clamp(40px,8vw,72px)/1 "Nova Square",system-ui,sans-serif;letter-spacing:.06em;margin:0;position:relative;padding-top:.32em}
@@ -26,9 +26,15 @@ header.top{padding:48px 0 40px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:16px 22px 16px;margin-top:18px;border-top:1px solid var(--line)}
 .inner{padding:0 22px 26px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:12px}
+.row .seg{justify-self:start}
+.lab{padding-top:7px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips .chip{width:100%;min-width:0;justify-content:flex-start;padding:6px 12px;font-size:14px;line-height:1.25}
+.chips .chip .n{margin-left:auto}
+@media (max-width:1000px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .row:first-child{margin-top:0}
-.lab{font-size:13px;color:var(--mute);min-width:64px}
+.lab{font-size:13px;color:var(--mute)}
 button{font:inherit;color:inherit;cursor:pointer}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .chip .n{color:var(--mute);font-size:12px}
@@ -71,7 +77,7 @@ dialog::backdrop{background:rgba(15,22,30,.7)}
 .nav{margin-top:auto;display:flex;gap:8px;align-items:center}
 .nav button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px}
 .nav .pos{margin-left:auto;color:var(--mute);font-size:13px}
-@media (max-width:700px){.gallery{border-radius:14px;margin-top:20px}.bar{padding:12px 14px}.intro{padding:16px 14px 0}.inner{padding:0 14px 18px}.lb{grid-template-columns:1fr}.lb img{min-height:0;aspect-ratio:1/1}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.lab{min-width:100%}}
+@media (max-width:700px){.gallery{border-radius:14px;margin-top:20px}.bar{padding:12px 14px}.intro{padding:16px 14px 0}.inner{padding:0 14px 18px}.lb{grid-template-columns:1fr}.lb img{min-height:0;aspect-ratio:1/1}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.row{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:10px}.lab{padding-top:0}.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chips .chip{border-radius:14px;padding:6px 10px;font-size:13px}}
 footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){.card img{transition:none}}
 </style>
@@ -91,8 +97,8 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 <p class="intro">Explore our catalog of beautiful home decor and interior designs.</p>
 <div class="bar">
   <div class="row"><span class="lab">Group by</span><div class="seg" id="seg"><button data-g="room" aria-pressed="true">Room type</button><button data-g="color" aria-pressed="false">Color scheme</button></div></div>
-  <div class="row" id="rooms"><span class="lab">Room</span></div>
-  <div class="row" id="colors"><span class="lab">Color</span></div>
+  <div class="row" id="rooms"><span class="lab">Room</span><div class="chips"></div></div>
+  <div class="row" id="colors"><span class="lab">Color</span><div class="chips"></div></div>
 </div>
 <main class="inner" id="main"></main>
 </section></div>
@@ -112,7 +118,7 @@ function chips(host,list,key,withDot){
   const all=[{name:"All",n:ITEMS.length}].concat(list.map(x=>({name:x.name,n:ITEMS.filter(i=>i[key]===x.name).length,hex:x.hex})));
   all.forEach(x=>{const b=document.createElement("button");b.className="chip"+(withDot&&x.hex?" col":"");b.dataset.v=x.name;if(withDot&&x.hex){const h=x.hex,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),bl=parseInt(h.slice(5,7),16);b.style.setProperty("--c",h);b.style.setProperty("--on",(0.299*r+0.587*g+0.114*bl)>150?"#1d2733":"#fff")}
     b.innerHTML=(withDot&&x.hex?'<span class="dot" style="background:'+x.hex+'"></span>':"")+esc(x.name)+' <span class="n">'+x.n+"</span>";
-    b.onclick=()=>{st[key]=x.name;render()};host.appendChild(b)});
+    b.onclick=()=>{st[key]=x.name;render()};host.querySelector(".chips").appendChild(b)});
 }
 function sw(arr){return arr.map(h=>'<i style="background:'+h+'"></i>').join("")}
 function render(){
