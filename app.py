@@ -54,28 +54,14 @@ def design(room_style, room_type, color_scheme):
     height=512
   ).images[0]
 
-# css style
-css = """
-button.primary {
-    background-color: #4682b4 !important;
-    border-color: #c0c0c0 !important;
-    color: #ffffff !important;
-}
-
-h1, h2 {
-    font-family: cursive !important;
-    color: #708090 !important;
-}
-"""
-
 # user-interface
 
-image_gallery = []
-for k in range(1, 41):
-    image_gallery.append("gallery/" + str(k) + ".jpg")
+#image_gallery = []
+#for k in range(1, 41):
+#    image_gallery.append("gallery/" + str(k) + ".jpg")
 
 sample_image = "sample.jpg"
-with gr.Blocks(css=css) as demo:
+with gr.Blocks() as demo:
     gr.Interface(
         fn=design,
         inputs=[
@@ -83,12 +69,12 @@ with gr.Blocks(css=css) as demo:
                 choices=["Bohemian", "Eclectic", "Modern", "Nordic", "Scandinavian", "Tropical", "Victorian"],
                 value="Bohemian",
                 label="Room Style"),
-            gr.Dropdown(
+            gr.Radio(
                 choices=["Living Room", "Bedroom", "Kitchen", "Office", "Bathroom"],
                 value="Living Room",
                 label="Room Type"),
-            gr.Dropdown(
-                choices=["Blue", "Peach", "Pink", "Purple", "Turquoise", "Brown", "Grey"],
+            gr.Radio(
+                choices=["Blue", "Peach", "Pink", "Purple", "Turquoise", "Lime", "Magenta", "Brown", "Grey"],
                 value="Blue",
                 label="Color Choice")
         ],
@@ -97,9 +83,9 @@ with gr.Blocks(css=css) as demo:
         flagging_mode='never',
     )
 
-    gr.Markdown("## Design Gallery ")
-    gr.Gallery(value = image_gallery, rows=10, columns = 4, 
-        label = "Gallery", height="auto")
+    #gr.Markdown("## Design Gallery ")
+    #gr.Gallery(value = image_gallery, rows=10, columns = 4, 
+    #    label = "Gallery", height="auto")
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(theme=gr.themes.Default(primary_hue="sky"))
