@@ -94,6 +94,71 @@ dialog::backdrop{background:rgba(15,22,30,.7)}
 footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){.card img{transition:none}}
 @media (min-width:1001px){#rooms .chips{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* ---- Top menu ---- */
+.menu{display:flex;justify-content:center;gap:6px;padding:0 0 18px}
+.menu a{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;box-shadow:var(--shadow)}
+.menu a:hover{border-color:var(--blue)}
+.menu a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.menu svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+/* ---- Design Studio API docs ---- */
+.ds{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:28px 0 0;box-shadow:var(--shadow);padding:30px 34px 36px}
+.ds h2{font:400 30px/1.15 "Nova Square",system-ui,sans-serif;letter-spacing:.04em;margin:0 0 6px}
+.ds h3{font-size:19px;font-weight:700;margin:34px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ds h4{font-size:15px;font-weight:700;margin:22px 0 8px}
+.ds p{margin:0 0 12px;max-width:72ch}
+.ds .sub{color:var(--mute);margin-bottom:4px}
+.ds a{color:var(--blue)}
+.ds .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.ds .pill{background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500}
+.ds .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:8px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.ds .btn.ghost{background:transparent;color:var(--blue)}
+.ds .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ds ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.ds ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:18px}
+.ds ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
+.ds code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--blue-soft);color:var(--ink);padding:1px 6px;border-radius:5px}
+.code{position:relative;background:#1E2630;color:#E6ECF4;border-radius:12px;margin:10px 0 6px;border:1px solid var(--line)}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font:inherit}
+.code .lang{position:absolute;top:8px;left:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9AA6B5}
+.code.has-lang pre{padding-top:30px}
+.code .copy{position:absolute;top:8px;right:8px;border:1px solid #3A4656;background:#2A3440;color:#E6ECF4;border-radius:8px;padding:4px 10px;font-size:12px}
+.code .copy:hover{background:#34404E}
+.tok-k{color:#C79BF2}.tok-s{color:#A5D88C}.tok-f{color:#7DB1E6}
+.method{font:700 12px/1 ui-monospace,Menlo,monospace;background:#2F8F5B;color:#fff;border-radius:6px;padding:5px 8px;letter-spacing:.04em}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+.try label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.try select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.params{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14px}
+.params th,.params td{text-align:left;vertical-align:top;padding:12px 12px;border-bottom:1px solid var(--line)}
+.params th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700;background:var(--bg)}
+.params td:first-child{white-space:nowrap}
+.vals{display:flex;flex-wrap:wrap;gap:6px}
+.vals span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13px;background:var(--surface)}
+.vals span.def{border-color:var(--blue);color:var(--blue);font-weight:500}
+.note{border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;margin:14px 0 0;max-width:none}
+@media (max-width:700px){.ds{padding:22px 16px 26px;border-radius:14px;margin-top:20px}.try{grid-template-columns:1fr}.params thead{display:none}.params tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.params td{display:block;border:0;padding:4px 4px}}
+.durl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px}.durl .dl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.durl a{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}.durl .dcopy{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:12px}
+.widget{margin:4px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);max-width:850px}.widget iframe{display:block;width:100%;max-width:850px;height:450px;border:0}.ds h2.ds-sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.menu{flex-wrap:wrap;padding-left:8px;padding-right:8px}.menu a{white-space:nowrap}@media (max-width:520px){.menu{gap:6px}.menu a{padding:7px 12px;font-size:14px;gap:6px}.menu svg{width:14px;height:14px}}
+.cform{display:flex;flex-direction:column;gap:16px;max-width:680px;margin-top:18px}
+.cform .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--ink);position:relative}
+.cform .opt{color:var(--mute);font-weight:400}
+.cform input,.cform textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cform textarea{resize:vertical;min-height:120px}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.cform .bad{border-color:#C0504D}
+.cform .cnt{align-self:flex-end;font-size:12px;font-weight:400;color:var(--mute)}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cform .factions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cform button.btn{cursor:pointer;font-size:15px;padding:10px 22px}
+.cform button.btn:disabled{opacity:.6;cursor:default}
+.cstatus{margin:0;font-size:14px}
+.cstatus.ok{color:#2F8F5B}.cstatus.err{color:#C0504D}
+@media (max-width:600px){.cform .f2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -104,7 +169,14 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
   <div class="pal" aria-hidden="true"><i style="background:#4A7FB5"></i><i style="background:#9DBFE0"></i><i style="background:#C9CDD4"></i><i style="background:#E9C9CF"></i><i style="background:#C9A98A"></i><i style="background:#8A4A73"></i></div>
   <p class="tag-line">where every room tells a story</p>
 </header>
+<nav class="menu" aria-label="Main menu">
+  <a href="#gallery" data-view="gallery" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Gallery</a>
+  <a href="#design-studio" data-view="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Design Studio</a>
+  <a href="#api-docs" data-view="api"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13l-2 2 2 2"/><path d="M14 13l2 2-2 2"/></svg>API Documentation</a>
+  <a href="#contact" data-view="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact Us</a>
+</nav>
 </div></div>
+<div id="view-gallery">
 <div class="wrap wide"><div class="cols"><section class="gallery" aria-label="Design gallery">
 <p class="intro">Explore our catalog of beautiful home decor and interior designs.</p>
 <div class="bar">
@@ -115,6 +187,69 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 <main class="inner" id="main"></main>
 </section>
 </div></div>
+</div>
+<div id="view-studio" class="wrap wide" hidden>
+<section class="ds" aria-labelledby="ds-title">
+  <h2 id="ds-title">Design Studio</h2>
+  <div class="durl"><span class="dl">Direct URL</span><a href="https://pamruta-design-studio.hf.space" target="_blank" rel="noopener">https://pamruta-design-studio.hf.space</a><button class="dcopy" type="button" data-u="https://pamruta-design-studio.hf.space">Copy</button></div>
+  <p class="sub">Generate a new design by selecting the style, room type and color scheme.</p>
+  <div class="widget"><iframe src="https://pamruta-design-studio.hf.space" title="Design Studio" frameborder="0" width="850" height="450" loading="lazy"></iframe></div>
+</section>
+</div>
+<div id="view-api" class="wrap wide" hidden>
+<section class="ds" aria-labelledby="api-title">
+  <h2 id="api-title">API Documentation</h2>
+  <div class="meta"><span class="pill">Python client</span><span class="pill">API endpoints: 1</span><span class="pill">Gradio</span></div>
+  <div class="actions">
+    <a class="btn" href="https://huggingface.co/spaces/pamruta/design-studio" target="_blank" rel="noopener">Open the Space ↗</a>
+    <a class="btn ghost" href="https://www.gradio.app/guides/getting-started-with-the-python-client" target="_blank" rel="noopener">Python client docs ↗</a>
+  </div>
+
+  <h3>Getting started</h3>
+  <ol class="steps">
+    <li>
+      <p>Install the Python client (<a href="https://www.gradio.app/guides/getting-started-with-the-python-client" target="_blank" rel="noopener">docs</a>) if you don't already have it installed.</p>
+      <div class="code has-lang"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>pip install gradio_client</code></pre></div>
+    </li>
+    <li>
+      <p>Find the API endpoint below corresponding to your desired function in the app. Copy the code snippet, replacing the placeholder values with your own input data. If this is a private Space, you may need to pass your Hugging Face token as well. <a href="https://www.gradio.app/guides/getting-started-with-the-python-client#connecting-to-a-hugging-face-space" target="_blank" rel="noopener">Read more</a>.</p>
+    </li>
+  </ol>
+
+  <h3><span class="method">API</span> <code>/design</code></h3>
+  <p>Creates a room design image.</p>
+  <div class="code has-lang"><span class="lang">python</span><button class="copy" type="button">Copy</button><pre><code id="snippet"></code></pre></div>
+
+  <h4>Accepts 3 parameters</h4>
+  <table class="params">
+    <thead><tr><th>Parameter</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody id="ptable"></tbody>
+  </table>
+
+  <h4>Returns 1 element</h4>
+  <table class="params">
+    <thead><tr><th>Type</th><th>Description</th></tr></thead>
+    <tbody><tr><td><code>filepath</code></td><td>The output value that appears in the "room design" Image component: a path to the generated image file on your machine.</td></tr></tbody>
+  </table>
+  <p class="note">Values must be passed exactly as listed, including capitalization. Default values are outlined in blue.</p>
+</section>
+</div>
+<div id="view-contact" class="wrap wide" hidden>
+<section class="ds" aria-labelledby="ct-title">
+  <h2 id="ct-title">Contact Us</h2>
+  <p class="sub">Interested to know more about our product and services? Send us a message and we'll get back to you.</p>
+  <form id="cform" class="cform" novalidate>
+    <div class="f2">
+      <label>Name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    </div>
+    <label><span>Phone number <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+()\- ]{7,20}"></label>
+    <label>Message<textarea name="message" rows="5" required maxlength="1000"></textarea><span class="cnt" id="ccnt">0 / 1000</span></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="factions"><button type="submit" class="btn" id="csend">Send message</button><p class="cstatus" id="cstatus" role="status" aria-live="polite"></p></div>
+  </form>
+</section>
+</div>
 <footer class="wrap">DecoRoom: where every room tells a story.</footer>
 <dialog id="dlg" aria-label="Design details"><div class="lb"><img id="lbimg" alt=""><div class="info">
   <h3 id="lbt"></h3><p class="desc" id="lbd"></p><div class="tags" id="lbtags"></div><div class="sw" id="lbsw"></div>
@@ -162,6 +297,62 @@ $("#dlg").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.ke
 document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{st.g=b.dataset.g;render()});
 chips($("#rooms"),ROOMS,"room",false);chips($("#colors"),COLORS,"color",true);
 render();
+/* ---- Design Studio page ---- */
+(function(){
+  const P=[
+    {k:"room_style",id:"t-style",comp:"Room Style Dropdown",def:"Bohemian",v:["Bohemian","Eclectic","Modern","Nordic","Scandinavian","Tropical","Victorian"]},
+    {k:"room_type",id:"t-type",comp:"Room Type Radio",def:"Living Room",v:["Living Room","Bedroom","Kitchen","Office","Bathroom"]},
+    {k:"color_scheme",id:"t-color",comp:"Color Choice Radio",def:"Blue",v:["Blue","Peach","Pink","Purple","Turquoise","Lime","Biege","Grey"]}
+  ];
+  $("#ptable").innerHTML=P.map(p=>'<tr><td><code>'+p.k+'</code></td><td><div class="vals">'+p.v.map(x=>'<span'+(x===p.def?' class="def" title="Default"':'')+'>'+esc(x)+'</span>').join("")+'</div></td><td>Literal string. Default: <code>"'+esc(p.def)+'"</code>. The input value that is provided in the '+p.comp+' component.</td></tr>').join("");
+  const S=t=>'<span class="tok-s">"'+esc(t)+'"</span>';
+  function snip(){
+    const val=p=>p.def;
+    $("#snippet").innerHTML='<span class="tok-k">from</span> gradio_client <span class="tok-k">import</span> Client\n\nclient = <span class="tok-f">Client</span>('+S("pamruta/design-studio")+')\nresult = client.<span class="tok-f">predict</span>(\n'+P.map(p=>'    '+p.k+'='+S(val(p))+',\n').join("")+'    api_name='+S("/design")+',\n)\n<span class="tok-f">print</span>(result)';
+  }
+  snip();
+  document.querySelectorAll(".code .copy").forEach(b=>b.onclick=async()=>{
+    const t=b.parentElement.querySelector("pre").innerText;
+    try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Press Ctrl+C"}
+    setTimeout(()=>b.textContent="Copy",1600)});
+  document.querySelectorAll(".dcopy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);b.textContent="Copied"}catch(e){b.textContent="Press Ctrl+C"}setTimeout(()=>b.textContent="Copy",1600)});
+  function route(){
+    const v={"#design-studio":"studio","#api-docs":"api","#contact":"contact"}[location.hash]||"gallery";
+    ["gallery","studio","api","contact"].forEach(k=>$("#view-"+k).hidden=k!==v);
+    document.querySelectorAll(".menu a").forEach(a=>{if(a.dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    document.title={gallery:"DecoRoom Gallery",studio:"Design Studio · DecoRoom",api:"API Documentation · DecoRoom",contact:"Contact Us · DecoRoom"}[v];
+  }
+  window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+  route();
+})();
+
+/* ---- Contact form (Web3Forms) ---- */
+(function(){
+  /* Paste your Web3Forms access key here (get one free at https://web3forms.com). Your email address is not stored in this page. */
+  const WEB3FORMS_KEY="YOUR_ACCESS_KEY_HERE";
+  const f=$("#cform"),st=$("#cstatus"),btn=$("#csend"),msg=f.elements.message;
+  msg.addEventListener("input",()=>$("#ccnt").textContent=msg.value.length+" / 1000");
+  const say=(t,c)=>{st.textContent=t;st.className="cstatus "+(c||"")};
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    let bad=null;
+    ["name","email","phone","message"].forEach(n=>{const el=f.elements[n];const v=el.value.trim();el.value=n==="message"?el.value:v;
+      const ok=el.checkValidity()&&(!el.required||v);el.classList.toggle("bad",!ok);if(!ok&&!bad)bad=el});
+    if(bad){say("Please check the highlighted fields.","err");bad.focus();return}
+    if(f.elements.botcheck.checked)return;
+    if(!WEB3FORMS_KEY||WEB3FORMS_KEY==="YOUR_ACCESS_KEY_HERE"){say("The contact form isn't connected yet.","err");return}
+    const d={access_key:WEB3FORMS_KEY,subject:"New DecoRoom contact message from "+f.elements.name.value.trim(),from_name:"DecoRoom website",
+      name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),phone:f.elements.phone.value.trim()||"(not given)",message:msg.value.trim(),botcheck:false};
+    btn.disabled=true;say("Sending…");
+    try{
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.success){f.reset();$("#ccnt").textContent="0 / 1000";say("Thank you! Your message has been sent. We'll be in touch soon.","ok")}
+      else say("Sorry, your message couldn't be sent. Please try again later.","err");
+    }catch(err){say("Sorry, there was a network problem. Please try again.","err")}
+    finally{btn.disabled=false}
+  });
+})();
 </script>
 </body>
 </html>
