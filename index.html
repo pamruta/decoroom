@@ -159,6 +159,7 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 .cstatus{margin:0;font-size:14px}
 .cstatus.ok{color:#2F8F5B}.cstatus.err{color:#C0504D}
 @media (max-width:600px){.cform .f2{grid-template-columns:1fr}}
+.widget{max-width:none}.widget iframe{max-width:none;width:100%;height:clamp(640px,calc(100vh - 140px),1100px)}@media (max-width:700px){.widget iframe{height:calc(100vh - 80px);min-height:620px}}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
   <h2 id="ds-title">Design Studio</h2>
   <div class="durl"><span class="dl">Direct URL</span><a href="https://pamruta-design-studio.hf.space" target="_blank" rel="noopener">https://pamruta-design-studio.hf.space</a><button class="dcopy" type="button" data-u="https://pamruta-design-studio.hf.space">Copy</button></div>
   <p class="sub">Generate a new design by selecting the style, room type and color scheme.</p>
-  <div class="widget"><iframe src="https://pamruta-design-studio.hf.space" title="Design Studio" frameborder="0" width="850" height="450" loading="lazy"></iframe></div>
+  <div class="widget"><iframe src="https://pamruta-design-studio.hf.space" title="Design Studio" frameborder="0" width="100%" height="800" loading="lazy"></iframe></div>
 </section>
 </div>
 <div id="view-api" class="wrap wide" hidden>
