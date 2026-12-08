@@ -38,11 +38,11 @@ def add_furniture(room_type, prompt):
 def design(room_style, room_type, color_scheme):
 
   # describe things to avoid during generation process
-  negative_prompt = "blurry, distorted, flashy gaudy colors, clutter"
+  negative_prompt = "blurry, distorted, flashy gaudy colors, clutter, sketch drawing"
 
   # generate text description
   prompt = "photorealistic, high quality " + room_style + " style " + room_type + ", using soft color tones and mild shades of " + color_scheme + " and white"
-  prompt = add_furniture(room_style, prompt)
+  prompt = add_furniture(room_type, prompt)
 
   return pipe(
     prompt=prompt,
@@ -55,10 +55,6 @@ def design(room_style, room_type, color_scheme):
   ).images[0]
 
 # user-interface
-
-#image_gallery = []
-#for k in range(1, 41):
-#    image_gallery.append("gallery/" + str(k) + ".jpg")
 
 sample_image = "sample.jpg"
 with gr.Blocks() as demo:
@@ -74,7 +70,7 @@ with gr.Blocks() as demo:
                 value="Living Room",
                 label="Room Type"),
             gr.Radio(
-                choices=["Blue", "Peach", "Pink", "Purple", "Turquoise", "Lime", "Magenta", "Brown", "Grey"],
+                choices=["Blue", "Peach", "Pink", "Purple", "Turquoise", "Lime", "Biege", "Grey"],
                 value="Blue",
                 label="Color Choice")
         ],
@@ -83,9 +79,6 @@ with gr.Blocks() as demo:
         flagging_mode='never',
     )
 
-    #gr.Markdown("## Design Gallery ")
-    #gr.Gallery(value = image_gallery, rows=10, columns = 4, 
-    #    label = "Gallery", height="auto")
 
 if __name__ == "__main__":
     demo.launch(theme=gr.themes.Default(primary_hue="sky"))
