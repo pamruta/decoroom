@@ -1,0 +1,134 @@
+/* ==========================================================
+   Room Decor – pill-shaped choice buttons
+   Used by app.py via demo.launch(css_paths="style.css")
+   Targets the radio groups with elem_id "room-type" and "color-choice".
+   ========================================================== */
+
+/* ---------- Shared pill shape for both radio groups ---------- */
+#room-type .wrap,
+#color-choice .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#room-type label,
+#color-choice label {
+  /* each group/color sets these three; defaults are a soft sky blue */
+  --pill-light: #E0F2FE;   /* unselected background */
+  --pill-line:  #BAE6FD;   /* unselected border */
+  --pill-dark:  #0EA5E9;   /* selected background */
+  --pill-text:  #0C4A6E;   /* unselected text */
+  --pill-on:    #FFFFFF;   /* selected text */
+
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--pill-line) !important;
+  background: var(--pill-light) !important;
+  color: var(--pill-text) !important;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+}
+
+/* Room Type pills: grey */
+#room-type label {
+  --pill-light: #EEF0F3;   /* unselected background */
+  --pill-line:  #D5DAE0;   /* unselected border */
+  --pill-dark:  #5F6B7A;   /* selected background */
+  --pill-text:  #39414C;   /* unselected text */
+}
+
+#room-type label:hover,
+#color-choice label:hover {
+  border-color: var(--pill-dark) !important;
+  filter: brightness(0.97);
+}
+
+#room-type label:active,
+#color-choice label:active { transform: scale(0.97); }
+
+/* Selected choice: darker shade */
+#room-type label.selected,
+#color-choice label.selected {
+  background: var(--pill-dark) !important;
+  border-color: var(--pill-dark) !important;
+  color: var(--pill-on) !important;
+  /* same font-weight as unselected, so the pill doesn't change width */
+  filter: none;
+}
+
+#room-type label span,
+#color-choice label span { color: inherit !important; margin: 0 !important; }
+
+/* Hide the round radio dot but keep it usable by keyboard and screen readers */
+#room-type label input[type="radio"],
+#color-choice label input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+/* Visible focus ring for keyboard users */
+#room-type label:has(input:focus-visible),
+#color-choice label:has(input:focus-visible) {
+  outline: 2px solid var(--pill-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- Color choices: a small swatch dot in each pill ---------- */
+#color-choice label::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pill-dark);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  flex: none;
+}
+#color-choice label.selected::before {
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+/* ---------- Color palette: light (unselected) / dark (selected) ---------- */
+#color-choice label[data-testid="Blue-radio-label"] {
+  --pill-light: #DDEBFA; --pill-line: #B9D3F0; --pill-dark: #3F78B8; --pill-text: #1F3F66;
+}
+#color-choice label[data-testid="Peach-radio-label"] {
+  --pill-light: #FDE7DC; --pill-line: #F8CDB8; --pill-dark: #E07F55; --pill-text: #7A3A1C;
+}
+#color-choice label[data-testid="Pink-radio-label"] {
+  --pill-light: #FCE3EC; --pill-line: #F5C2D4; --pill-dark: #D4628C; --pill-text: #7A2347;
+}
+#color-choice label[data-testid="Purple-radio-label"] {
+  --pill-light: #EEE5F8; --pill-line: #D8C6EE; --pill-dark: #8558BE; --pill-text: #45286B;
+}
+#color-choice label[data-testid="Turquoise-radio-label"] {
+  --pill-light: #D9F4F2; --pill-line: #AEE5E0; --pill-dark: #1E9E97; --pill-text: #0D4E4A;
+}
+#color-choice label[data-testid="Lime-radio-label"] {
+  --pill-light: #EEF7D6; --pill-line: #D6EBA6; --pill-dark: #8DB52C; --pill-text: #3E5410;
+  --pill-on: #1E2A05;   /* dark text stays readable on the bright lime */
+}
+#color-choice label[data-testid="Biege-radio-label"] {
+  --pill-light: #F5EEE3; --pill-line: #E6D7BF; --pill-dark: #C4A27A; --pill-text: #5E4528;
+  --pill-on: #2E2010;
+}
+#color-choice label[data-testid="Grey-radio-label"] {
+  --pill-light: #ECEEF1; --pill-line: #D3D8DE; --pill-dark: #6B7685; --pill-text: #39414C;
+}
+
+/* Lime and Biege use a dark swatch when selected, to match their dark text */
+#color-choice label[data-testid="Lime-radio-label"].selected::before,
+#color-choice label[data-testid="Biege-radio-label"].selected::before {
+  background: var(--pill-on);
+}
+
