@@ -143,7 +143,6 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 .vals span.def{border-color:var(--blue);color:var(--blue);font-weight:500}
 .note{border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;margin:14px 0 0;max-width:none}
 @media (max-width:700px){.ds{padding:22px 16px 26px;border-radius:14px;margin-top:20px}.try{grid-template-columns:1fr}.params thead{display:none}.params tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.params td{display:block;border:0;padding:4px 4px}}
-.durl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px}.durl .dl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.durl a{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}.durl .dcopy{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:12px}
 .widget{margin:4px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);max-width:850px}.widget iframe{display:block;width:100%;max-width:850px;height:450px;border:0}.ds h2.ds-sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .menu{flex-wrap:wrap;padding-left:8px;padding-right:8px}.menu a{white-space:nowrap}@media (max-width:520px){.menu{gap:6px}.menu a{padding:7px 12px;font-size:14px;gap:6px}.menu svg{width:14px;height:14px}}
 .cform{display:flex;flex-direction:column;gap:16px;max-width:680px;margin-top:18px}
@@ -187,6 +186,7 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 .cform .cset{display:flex;flex-direction:column;gap:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--hero)}
 .cform .cset[hidden],.cform .prodset[hidden],.cform [hidden]{display:none}
 @media (prefers-color-scheme:dark){.cform .opill span{background:var(--surface);border-color:var(--line);color:var(--ink)}}
+.ds .sub.quota a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -221,8 +221,7 @@ footer{padding:40px 0 50px;color:var(--mute);font-size:14px}
 <div id="view-studio" class="wrap wide" hidden>
 <section class="ds" aria-labelledby="ds-title">
   <h2 id="ds-title">Design Studio</h2>
-  <div class="durl"><span class="dl">Direct URL</span><a href="https://pamruta-design-studio.hf.space" target="_blank" rel="noopener">https://pamruta-design-studio.hf.space</a><button class="dcopy" type="button" data-u="https://pamruta-design-studio.hf.space">Copy</button></div>
-  <p class="sub">Generate a new design by selecting the style, room type and color scheme.</p>
+  <p class="sub quota">Generate a new design by selecting the style, room type and color scheme. Visitors can create about <span style="white-space:nowrap">5–10</span>&nbsp;designs per day here. To create more, sign up or log in to Hugging Face and open the Design Studio at <a href="https://huggingface.co/spaces/pamruta/design-studio" target="_blank" rel="noopener">huggingface.co/spaces/pamruta/design-studio</a>. Daily GPU time is 2&nbsp;minutes without an account, 5&nbsp;minutes with a free account and 40&nbsp;minutes with a PRO account.</p>
   <div class="widget"><iframe src="https://pamruta-design-studio.hf.space" title="Design Studio" frameborder="0" width="100%" height="800" loading="lazy"></iframe></div>
 </section>
 </div>
