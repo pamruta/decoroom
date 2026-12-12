@@ -365,8 +365,8 @@ render();
 /* ---- Design Studio page ---- */
 (function(){
   const P=[
-    {k:"room_style",id:"t-style",comp:"Room Style Dropdown",def:"Bohemian",v:["Bohemian","Eclectic","Modern","Nordic","Scandinavian","Tropical","Victorian"]},
-    {k:"room_type",id:"t-type",comp:"Room Type Radio",def:"Living Room",v:["Living Room","Bedroom","Kitchen","Office","Bathroom"]},
+    {k:"room_style",id:"t-style",comp:"\"Room Style\" Dropdown",def:"Bohemian",v:["Bohemian","Scandinavian","Tropical","Victorian","Mediterranean"]},
+    {k:"room_type",id:"t-type",comp:"\"Room Type\" Radio",def:"Living Room",v:["Living Room","Bedroom","Kitchen","Office","Bathroom"]},
     {k:"color_scheme",id:"t-color",comp:"\"Color Choice\" Radio",def:"Sky Blue",v:["Sky Blue","Denim Blue","Rose Pink","Magenta","Peach","Lavender","Violet","Purple","Turquoise","Teal","Lime","Beige","Caramel Brown","Terracotta","Taupe","Steel Grey","Slate Grey","Ash Grey"]}
   ];
   $("#ptable").innerHTML=P.map(p=>'<tr><td><code>'+p.k+'</code></td><td><div class="vals">'+p.v.map(x=>'<span'+(x===p.def?' class="def" title="Default"':'')+'>'+esc(x)+'</span>').join("")+'</div></td><td>Literal string. Default: <code>"'+esc(p.def)+'"</code>. The input value that is provided in the '+p.comp+' component.</td></tr>').join("");
